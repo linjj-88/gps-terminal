@@ -1,0 +1,11 @@
+明天一次跑通清单 (keti2 MD5 10a35be82f5887fa21147df4a36cc5fa)
+1. 板子开机, D12/D13/D14拨码开, SW8 A8/A9, EC20插好SIM+天线, GPS天线朝外
+2. 加载驱动(板子根目录/): insmod fs6818_led.ko; insmod fs6818_pwm.ko; insmod dc_motor_driver.ko(以板上实际文件名为准); insmod key-zlg72128.ko; insmod light_electric_driver.ko; mknod /dev/led c 500 0 (已存在报错忽略)
+3. cd /tmp; busybox wget http://192.168.1.102:8080/keti2; busybox wget http://192.168.1.102:8080/path01.txt; busybox wget http://192.168.1.102:8080/quectel-CM; chmod +x keti2 quectel-CM; busybox md5sum keti2  (须=10a35be82f5887fa21147df4a36cc5fa)
+4. ls /dev/ttyUSB* 应有 ttyUSB1/ttyUSB2; echo -e "AT+COPS=0\r" > /dev/ttyUSB2 (或串口工具发)
+5. ./quectel-CM &  只运行一次; 等 usb0 起来: ifconfig usb0; route 看默认路由; ping 203.0.113.100
+6. ./keti2  看: fd_ir/fd_pwm/fd_motor 都>=0, 阈值0~30, [net] connected, GPS fix, [RPT] 0x0200 ret=1, 平台应答成功
+7. 验: 正常绿灯闪; 数码管01页起3秒轮播; 按键前翻/后翻控制台回显; help/info; tempmax改小触发风扇+蜂鸣器再改回30; 开门30秒蜂鸣器, 关门解除
+8. uppath  (默认path01.txt 183点约37秒) 后平台查终端000000000013轨迹 2026-12-22 09:30~10:00
+9. 平台网页 http://203.0.113.100/ 看实时位置/温度/门/风扇状态
+注意: quectel-CM不要重复运行; keti2 Ctrl+C退出会关蜂鸣器/风扇/LED

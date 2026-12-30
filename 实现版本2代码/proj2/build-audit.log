@@ -1,0 +1,14 @@
+main.c:170: warning: 'seg_int' defined but not used
+main.c:187: warning: 'seg_temp' defined but not used
+gps_report.c: In function 'Send_To_Netcenter':
+gps_report.c:225: warning: unused variable 'terminal_SIM'
+gps_report.c:223: warning: unused variable 'temp'
+gps_report.c:221: warning: unused variable 'deststring'
+gps_report.c:219: warning: unused variable 'len1'
+gps_report.c:219: warning: unused variable 'len'
+gps_report.c:219: warning: unused variable 'ret'
+gps_report.c: At top level:
+gps_report.c:165: warning: 'change_date_time' defined but not used
+EXIT=0
+8b97c91d66a013d031f7d70c81df1a5c  keti2
+-rwxr-xr-x 1 linux linux 715163 12月 30 08:50 keti2
