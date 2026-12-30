@@ -1,0 +1,65 @@
+=== seg45 20261229 ===
+CP_MAIN=0
+CP_PATH01=0
+CP_BAK=0
+gps_report.c: In function 'Send_To_Netcenter':
+gps_report.c:201: warning: unused variable 'terminal_SIM'
+gps_report.c:199: warning: unused variable 'temp'
+gps_report.c:197: warning: unused variable 'deststring'
+gps_report.c:195: warning: unused variable 'len1'
+gps_report.c:195: warning: unused variable 'len'
+gps_report.c:195: warning: unused variable 'ret'
+gps_report.c: At top level:
+gps_report.c:141: warning: 'change_date_time' defined but not used
+EXIT=0
+-rwxr-xr-x 1 linux linux 706131 12月 29 17:55 keti2
+18c2cbd41abe5c35b31ed48b10681fc8  keti2
+2c297469171ab191ada0adae20d9527b  main.c
+f1963e5bc9eebb6117d94e70c6e1e193  path01.txt
+DIFF_EXIT=1
+DIFF_HUNKS=7
+ADDED_LINES=15
+REMOVED_LINES=6
+WARN_COUNT=7
+--- diff ---
+11a12
+> #include <sys/time.h>
+223a225,232
+> /* 毫秒时基：自动轮播 4.5s/页 用，10s 无按键判定同样用它（无符号回绕安全） */
+> static unsigned long now_ms(void)
+> {
+> 	struct timeval tv;
+> 	gettimeofday(&tv, NULL);
+> 	return (unsigned long)tv.tv_sec * 1000UL + (unsigned long)tv.tv_usec / 1000UL;
+> }
+> 
+279c288
+< 	time_t last_key = time(NULL), last_cycle = time(NULL);
+---
+> 	unsigned long last_key = now_ms(), last_cycle = now_ms();
+305c314
+< 					last_key = time(NULL);
+---
+> 					last_key = now_ms();
+313c322
+< 		if (manual && time(NULL) - last_key >= 10)
+---
+> 		if (manual && now_ms() - last_key >= 10000UL)	/* 10 秒无按键 */
+316,317c325,326
+< 		if (!manual && time(NULL) - last_cycle >= 3) {
+< 			last_cycle = time(NULL);
+---
+> 		if (!manual && now_ms() - last_cycle >= 4500UL) {	/* 每页 4.5 秒 */
+> 			last_cycle = now_ms();
+319c328
+< 			page_draw(page);
+---
+> 			page_draw(page);	/* 自动轮播：不回显 */
+--- warnings ---
+gps_report.c:201: warning: unused variable 'terminal_SIM'
+gps_report.c:199: warning: unused variable 'temp'
+gps_report.c:197: warning: unused variable 'deststring'
+gps_report.c:195: warning: unused variable 'len1'
+gps_report.c:195: warning: unused variable 'len'
+gps_report.c:195: warning: unused variable 'ret'
+gps_report.c:141: warning: 'change_date_time' defined but not used
